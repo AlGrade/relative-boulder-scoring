@@ -107,7 +107,7 @@ services:
         max-file: "3"
 
   db:
-    image: postgres:18
+    image: postgres:18.7
     # NEVER add `ports:` here. Docker's iptables rules run ahead of ufw's chain, so a
     # published port is reachable from the internet however ufw is configured.
     expose:

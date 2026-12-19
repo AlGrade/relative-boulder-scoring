@@ -18,7 +18,7 @@ RUN npm run build
 
 # Serving the app and proxying /api/ to the backend. Port 8080 rather than 80 lets nginx
 # run as an unprivileged user without NET_BIND_SERVICE.
-FROM nginx:1.29-alpine AS static
+FROM nginx:1.30-alpine AS static
 
 COPY nginx.conf /etc/nginx/nginx.conf
 COPY --from=build --chown=nginx:nginx /build/dist/frontend/browser/ /usr/share/nginx/html/
